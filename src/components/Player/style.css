@@ -1,0 +1,649 @@
+/* --- 비주얼 영역 --- */
+.player_visual {
+    width: 100%;
+    padding: 120px 0 40px;
+    background: #fff;
+}
+
+.player_visual .inner {
+    width: 1400px;
+    margin: 0 auto;
+}
+
+.visual_container {
+    position: relative;
+    width: 100%;
+}
+
+.main_banner {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.main_banner .main_img {
+    width: 100%;
+    display: block;
+}
+
+.favorite_btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: none;
+    border: none;
+    font-size: 35px;
+    color: #ff0000;
+    cursor: pointer;
+    z-index: 20;
+}
+
+.info_text_wrap {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    width: 56%;
+    color: #fff;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-right: 50px;
+}
+
+.info_text_wrap .player_no {
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: -5px;
+}
+.info_text_wrap .player_name {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+}
+.info_text_wrap .player_stats {
+    font-size: 40px;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+/* --- 리스트 영역 (5열 그리드) --- */
+.inner {
+    width: 1400px;
+    margin: 0 auto;
+}
+
+.player_list_grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+    list-style: none;
+    padding: 50px 0;
+}
+
+/* --- 필터 및 검색 영역 --- */
+.player_filter {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 40px 0 20px;
+}
+.player_filter button {
+    padding: 10px 25px;
+    border: 1px solid #e1e1e1;
+    background: #fff;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.player_filter button:hover {
+    background: #f8f8f8;
+}
+/* 탭 활성화 시 스타일 (버건디 포인트) */
+.player_filter button.on {
+    background: #5f0716;
+    color: #fff;
+    border-color: #5f0716;
+    box-shadow: 0 4px 10px rgba(109, 22, 39, 0.308);
+}
+
+/* 검색 및 정렬 폼 */
+.player_form {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+.player_select {
+    padding: 10px 35px 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+.search_area {
+    position: relative;
+}
+.search_area input {
+    padding: 8px 15px;
+    width: 220px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.search_area input:focus {
+    border-color: #5f0716;
+    box-shadow: 0 0 0 3px rgba(111, 23, 41, 0.1);
+}
+/* --- 검색 및 필터 영역 (Search Form) --- */
+.player_form_container {
+    display: flex;
+    justify-content: space-between; /* 양 끝으로 배치 (왼쪽: 필터, 오른쪽: 검색) */
+    align-items: center;
+    margin: 40px 0 20px;
+    padding: 0 5px;
+}
+/* 왼쪽 필터 그룹 (팀 선택, 정렬) */
+.filter_group {
+    display: flex;
+    gap: 10px;
+}
+/* 오른쪽 검색 그룹 */
+.search_group {
+    display: flex;
+    align-items: center;
+}
+/* 셀렉트 박스 스타일 (왼쪽 정렬용) */
+.player_form_container select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-color: #fff;
+    padding: 10px 35px 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    font-size: 14px;
+    color: #505050;
+    cursor: pointer;
+    min-width: 150px; /* 필터 버튼들이 너무 작지 않게 고정 */
+    transition: 0.3s;
+}
+/* 검색창 스타일 (오른쪽 고정) */
+.player_form_container input[type='text'] {
+    padding: 10px 15px;
+    width: 250px;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+/* 호버 및 포커스 시 버건디 포인트 컬러 적용 */
+.player_form_container select:hover,
+.player_form_container input[type='text']:hover {
+    border-color: #5f0716; /* 버건디 테두리 */
+}
+.player_form_container input[type='text']:focus {
+    border-color: #5f0716;
+    box-shadow: 0 0 0 3px rgba(111, 23, 41, 0.027); /* 은은한 버건디 광채 */
+    width: 320px; /* 포커스 시 살짝 길어지는 효과 */
+}
+/* Placeholder 색상 조정 */
+.player_form_container input::placeholder {
+    color: #bbb;
+}
+/* --- (참고) 전체적인 리스트 그리드 간격 조정 --- */
+.player_list_grid {
+    margin-top: 10px; /* 폼과의 간격 */
+}
+/* 카드 디자인 */
+.player_card .card_inner {
+    position: relative;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    /* 기본 상태에서는 투명한 테두리를 미리 그려두어야 호버 시 흔들리지 않습니다 */
+    border: 2px solid transparent;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+/* 🌟 카드 호버 상태: 테두리 및 그림자 강조 */
+.player_card .card_inner:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 35px rgba(111, 23, 41, 0.15);
+}
+/* 호버 시 이미지 살짝 확대 효과 (선택 사항) */
+.player_card .card_inner:hover .img_box img {
+    transform: scale(1.08);
+}
+/* 하단 라벨 영역도 호버 시 색상을 살짝 밝게 하고 싶다면 (선택 사항) */
+.player_card .card_inner:hover .player_label {
+    background: #911e31;
+    transition: background 0.3s;
+}
+.player_label .team_name {
+    font-size: 16px; /* 크기를 살짝 키워 가독성 확보 */
+    font-weight: 400; /* 굵기 추가 */
+    color: #ffffff; /* 1. 선명한 화이트로 변경 */
+    opacity: 1; /* 투명도 제거하여 선명하게 */
+    white-space: nowrap;
+    display: block;
+    margin-top: 1px;
+} /* 추가 팁: 호버했을 때 팀명 색상을 -으로 반짝이게 하고 싶다면? */
+.player_card .card_inner:hover .team_name {
+    color: #fbd3d3;
+    transition: color 0.3s;
+}
+
+/* 찜하기 버튼 */
+.wish_btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #ddd; /* 기본 색상 */
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.2s;
+}
+
+.wish_btn.active {
+    color: #d40012; /* 활성화 시 빨간색 */
+    transform: scale(1.1);
+}
+
+.wish_btn:hover {
+    transform: scale(1.2);
+}
+
+/* 하단 버건디 라벨 */
+.player_label {
+    background: #5f0716;
+    color: #fff;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.player_label strong {
+    font-size: 18px;
+}
+.player_label .back_no {
+    font-size: 11px;
+    display: block;
+    text-align: right;
+}
+.player_label .team_name {
+    font-size: 9px;
+    opacity: 0.7;
+}
+/* 포지션 텍스트 스타일 */
+.player_pos {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7); /* 버건디 배경 위에서 은은하게 표시 */
+    text-transform: uppercase; /* 소문자를 대문자로 변경 (PITCHER 등) */
+    vertical-align: middle;
+}
+
+/* 라벨 영역 레이아웃 조정 */
+.player_label {
+    background: #5f0716;
+    color: #fff;
+    padding: 1px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* 세로 중앙 정렬 */
+}
+
+.name_area {
+    display: flex;
+    align-items: center;
+}
+/* 이미지와 텍스트를 감싸는 부모 */
+.img_wrap {
+    position: relative; /* 자식인 .player_overlay_label의 기준점 */
+    width: 100%;
+    height: 320px; /* 카드 높이에 맞춰 조절 */
+    overflow: hidden;
+}
+
+.img_box {
+    width: 100%;
+    height: 100%;
+}
+
+.img_box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 🌟 이미지 위에 겹치는 텍스트 박스 */
+.player_overlay_label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 20px;
+    /* 기본: 약간 투명한 버건디 */
+    background: #5f071686;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    /* 모든 변화를 부드럽게 (0.3초) */
+    transition: all 0.3s ease-in-out;
+}
+
+/* 위계 1, 2순위 그룹 (왼쪽) */
+.main_info {
+    display: flex;
+    flex-direction: column;
+}
+
+.name_text {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+}
+
+.pos_text {
+    font-size: 18px;
+    font-weight: 400;
+    color: #ffffffc2;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.sub_info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.team_text {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.363);
+}
+
+.num_text {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.788); /* 투명도를 낮춰 시선에서 멀어지게 함 */
+    text-transform: uppercase;
+}
+/* --- 호버 상태 (Hover) --- */
+
+/* 1. 텍스트 박스 배경을 불투명하게 (진하게) */
+.player_card:hover .player_overlay_label {
+    background: rgba(111, 23, 41, 1); /* 투명도 100% */
+    padding-bottom: 20px; /* 살짝 위로 차오르는 느낌 추가 (선택사항) */
+}
+
+/* 2. 이름 강조 (더 선명하게) */
+.player_card:hover .name_text {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* 3. 포지션 강조*/
+.player_card:hover .pos_text {
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* 4. 팀명과 번호 선명하게 */
+.player_card:hover .team_text,
+.player_card:hover .num_text {
+    color: #ffffffc2;
+    opacity: 1; /* 흐릿했던 텍스트들을 선명하게 */
+}
+
+/* --- 기본 공통 배경 (설정 안 된 팀 대비) --- */
+.player_overlay_label {
+    background: rgba(0, 0, 0, 0.8); /* 기본값: 검정 */
+    transition: all 0.3s ease;
+}
+
+/* --- 팀별 고유 컬러 설정 --- */
+
+/* 1. 키움 히어로즈 (버건디) */
+.player_card.키움히어로즈 .player_overlay_label {
+    background: #fd216a71;
+}
+.player_card.키움히어로즈:hover .player_overlay_label {
+    background: rgba(111, 23, 41, 1);
+}
+
+/* 2. 기아 타이거즈 (레드) */
+.player_card.기아타이거즈 .player_overlay_label {
+    background: rgba(200, 16, 47, 0.473);
+}
+.player_card.기아타이거즈:hover .player_overlay_label {
+    background: rgba(200, 16, 46, 1);
+}
+/* 3. 엘지 트윈스 (트윈스 블랙/레드) */
+.player_card.엘지트윈스 .player_overlay_label {
+    background: rgba(33, 37, 41, 0.527);
+}
+.player_card.엘지트윈스:hover .player_overlay_label {
+    background: rgba(192, 0, 68, 1); /* 호버 시 포인트 컬러인 레드/핑크로 변경 */
+}
+
+/* 4. 삼성 라이온즈 (블루) */
+.player_card.삼성라이온즈 .player_overlay_label {
+    background: rgba(7, 76, 161, 0.445);
+}
+.player_card.삼성라이온즈:hover .player_overlay_label {
+    background: rgb(7, 76, 161);
+}
+/* 두산 베어스 (네이비) */
+.player_card.두산베어스 .player_overlay_label {
+    background: rgba(19, 18, 49, 0.6);
+}
+.player_card.두산베어스:hover .player_overlay_label {
+    background: rgba(19, 18, 49, 1);
+}
+
+/* 한화 이글스 (오렌지) */
+.player_card.한화이글스 .player_overlay_label {
+    background: rgba(255, 102, 0, 0.459);
+}
+.player_card.한화이글스:hover .player_overlay_label {
+    background: rgba(255, 102, 0, 1);
+}
+
+/* SSG 랜더스 (레드) */
+.player_card.SSG랜더스 .player_overlay_label {
+    background: rgba(206, 14, 45, 0.6);
+}
+.player_card.SSG랜더스:hover .player_overlay_label {
+    background: rgba(206, 14, 45, 1);
+}
+/* NC 다이노스 (마린 블루 & 골드 포인트) */
+.player_card.엔씨다이노스 .player_overlay_label {
+    background: #af91547e; /* NC 마린 블루 (반투명) */
+}
+
+.player_card.엔씨다이노스:hover .player_overlay_label {
+    background: rgba(0, 41, 91, 1); /* 호버 시 선명한 마린 블루 */
+}
+
+/* 롯데 자이언츠 (네이비/레드 포인트 - 네이비 기준) */
+.player_card.롯데자이언츠 .player_overlay_label {
+    background: rgba(4, 30, 66, 0.6);
+}
+.player_card.롯데자이언츠:hover .player_overlay_label {
+    background: rgba(4, 30, 66, 1);
+}
+
+/* KT 위즈 (블랙/매직스 레드) */
+.player_card.케이티위즈 .player_overlay_label {
+    background: rgba(0, 0, 0, 0.445);
+}
+.player_card.케이티위즈:hover .player_overlay_label {
+    background: rgb(0, 0, 0);
+}
+
+/* --- MLB 팀 추가 --- */
+
+/* 애틀랜타 브레이브스 (네이비/레드) */
+.player_card.애틀랜타브레이브스 .player_overlay_label {
+    background: #002b5c71;
+}
+.player_card.애틀랜타브레이브스:hover .player_overlay_label {
+    background: #ba0c2f;
+}
+/* 샌프란시스코 자이언츠 (오렌지/블랙) */
+.player_card.샌프란시스코자이언츠 .player_overlay_label {
+    /* background: #fff1d693; */
+    background: #6e6e6eab;
+}
+.player_card.샌프란시스코자이언츠:hover .player_overlay_label {
+    background: #fd5a1e;
+}
+
+/* LA 다저스 (다저 블루) */
+.player_card.LA다저스 .player_overlay_label {
+    background: #00559677;
+}
+.player_card.LA다저스:hover .player_overlay_label {
+    background: #004680;
+}
+
+/* 샌디에이고 파드리스 (브라운/골드) */
+.player_card.샌디에이고파드리스 .player_overlay_label {
+    background: #ffc52575;
+}
+.player_card.샌디에이고파드리스:hover .player_overlay_label {
+    background: #63371c;
+}
+
+/* --- KBO 팀별 호버 텍스트 상세 설정 --- */
+
+/* 키움 */
+.player_card.키움히어로즈:hover .team_text {
+    color: #fbd3d3;
+    opacity: 1;
+}
+.player_card.키움히어로즈:hover .num_text {
+    color: #fbd3d3;
+    opacity: 0.8;
+}
+
+/* 엘지*/
+.player_card.엘지트윈스:hover .team_text {
+    color: #edc917;
+    opacity: 1;
+}
+.player_card.엘지트윈스:hover .num_text {
+    color: #edc917;
+    opacity: 0.8;
+}
+
+/* 두산 */
+.player_card.두산베어스:hover .team_text {
+    color: #ff4a4a;
+    opacity: 1;
+}
+.player_card.두산베어스:hover .num_text {
+    color: #ff4a4a;
+    opacity: 0.8;
+}
+
+/* 한화 */
+.player_card.한화이글스:hover .team_text {
+    color: #000000;
+    opacity: 1;
+    font-weight: 700;
+}
+.player_card.한화이글스:hover .num_text {
+    color: #000000;
+    opacity: 0.8;
+}
+
+/* 엔씨 */
+.player_card.엔씨다이노스:hover .team_text {
+    color: #af9154;
+    opacity: 1;
+}
+.player_card.엔씨다이노스:hover .num_text {
+    color: #af9154;
+    opacity: 0.9;
+}
+
+/* 롯데 */
+.player_card.롯데자이언츠:hover .team_text {
+    color: #d6142b;
+    opacity: 1;
+}
+.player_card.롯데자이언츠:hover .num_text {
+    color: #eb5768;
+    opacity: 0.9;
+}
+
+/* 애틀랜타브레이브스 */
+.player_card.애틀랜타브레이브스:hover .team_text {
+    color: #a7b8cc;
+    opacity: 1;
+}
+.player_card.애틀랜타브레이브스:hover .num_text {
+    color: #a7b8cc;
+    opacity: 0.9;
+}
+
+/* 샌프란시스코자이언츠 */
+.player_card.샌프란시스코자이언츠:hover .team_text {
+    color: #fff3dd;
+    opacity: 1;
+}
+.player_card.샌프란시스코자이언츠:hover .num_text {
+    color: #fff3dd;
+    opacity: 0.9;
+}
+
+/* 샌디에이고파드리스*/
+.player_card.샌디에이고파드리스:hover .team_text {
+    color: #ffc425;
+    opacity: 1;
+}
+.player_card.샌디에이고파드리스:hover .num_text {
+    color: #ffc425;
+    opacity: 0.8;
+}
+
+/* 모든 카드 호버 시 텍스트 공통 애니메이션 */
+.player_card:hover .team_text,
+.player_card:hover .num_text {
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+.search_group input {
+    width: 200px; /* 기본 너비 */
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    transition: all 0.4s ease-in-out; /* 🌟 부드러운 확장 효과 */
+    outline: none;
+}

@@ -1,0 +1,71 @@
+#header {
+    width: 100%;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    position: fixed; /* 상단 고정 원할 시 */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+#header .inner {
+    width: 1400px;
+    margin: auto;
+    height: 100px;
+    display: flex;
+    align-items: center; /* 세로 중앙 */
+    justify-content: space-between; /* 로고와 네비 양쪽 끝 배치 후 조절 */
+}
+
+/* 로고 영역 */
+#header h1 {
+    flex: 0 0 auto;
+}
+
+#header h1 img {
+    height: 40px; /* 로고 크기에 맞게 조절 */
+}
+
+/* 네비게이션 메인 영역 */
+.nav {
+    flex: 1; /* 남은 공간을 차지해서 중앙 정렬 기반 마련 */
+    display: flex;
+    justify-content: center; /* 메뉴 전체를 중앙으로 */
+}
+
+.gnb {
+    display: flex;
+    gap: 60px; /* 메뉴 사이 간격 */
+}
+
+/* 메뉴 글자 스타일 및 호버 효과 */
+.gnb li a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    transition: color 0.3s ease; /* 색상 변화 부드럽게 */
+    position: relative;
+}
+
+/* 호버 시 색상 변경 (버건디/레드 계열 추천) */
+.gnb li a:hover {
+    color: #ef6e83;
+}
+
+/* 선택사항: 호버 시 하단 바 애니메이션 추가 */
+.gnb li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #fbd3d3;
+    transition: width 0.3s ease;
+}
+
+.gnb li a:hover::after {
+    width: 100%;
+}

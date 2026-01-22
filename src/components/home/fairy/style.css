@@ -1,0 +1,110 @@
+.lucky_section {
+    width: 100%;
+    padding: 100px 0;
+    background: #fff;
+    overflow: hidden;
+}
+
+.lucky_section .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.lucky_title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.lucky_title h2 {
+    font-family: 'Russo One', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    color: #222;
+}
+
+/* 스와이퍼 컨테이너 */
+.lucky_container {
+    position: relative;
+    width: 100%;
+}
+
+.lucky_swiper {
+    overflow: visible !important; /* 슬라이드가 커질 때 잘림 방지 */
+    padding: 50px 0;
+}
+
+.lucky_item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+}
+
+.player_img {
+    position: relative;
+    z-index: 5;
+    transition: all 0.5s ease;
+}
+
+.player_img img {
+    height: 500px; /* 이미지 높이 고정 */
+    width: auto;
+    display: block;
+}
+
+/* ------------------------------------------------
+   상태별 스타일 (이미지 1, 2 반영)
+------------------------------------------------ */
+
+/* 1. 비활성 상태 (양옆) */
+.lucky_item.off {
+    opacity: 0.4;
+    transform: scale(0.8);
+}
+
+.lucky_item.off .circle_bg {
+    /* 양옆 원형은 더 흐리게 (이미지 4 스타일) */
+    opacity: 0.3;
+    background: #c3405f;
+    transform: scale(0.7);
+}
+
+/* 2. 활성 상태 (중앙 강조) */
+.lucky_item.on {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.lucky_item.on .circle_bg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ------------------------------------------------
+   스와이퍼 화살표 커스텀 (이미지 3, 4 반영)
+------------------------------------------------ */
+.lucky_container .swiper-button-next,
+.lucky_container .swiper-button-prev {
+    color: #333;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+}
+
+/* 화살표 아이콘 크기 조절 */
+.lucky_container .swiper-button-next:after,
+.lucky_container .swiper-button-prev:after {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.lucky_container .swiper-button-prev {
+    left: -50px;
+}
+.lucky_container .swiper-button-next {
+    right: -50px;
+}
